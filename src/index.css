@@ -2,15 +2,107 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+:root {
+  /* Surfaces — warm/neutral paper & crisp canvas contrast */
+  --surface-app: #F6F7F9;
+  --surface-panel: #FFFFFF;
+  --surface-subtle: #F1F3F6;
+  --surface-canvas: #FFFFFF;
+
+  /* Borders */
+  --border-subtle: #E3E7EE;
+  --border-strong: #CBD2DF;
+  --border-focus: #0F172A;
+
+  /* Typography & Ink */
+  --ink-primary: #0B1220;
+  --ink-secondary: #475467;
+  --ink-muted: #667085;
+
+  /* Actions & Accent */
+  --accent-primary: #0F172A;
+  --accent-primary-fg: #FFFFFF;
+  --accent-interactive: #1D4ED8;
+
+  /* Calibrated Data Visualization Palette (Light) */
+  --flow-income: #0284C7;
+  --flow-pool: #334155;
+  --flow-needs: #D97706;
+  --flow-wants: #7C3AED;
+  --flow-savings: #059669;
+  --flow-surplus: #0D9488;
+  --flow-deficit: #E11D48;
+  --flow-ghosted: #64748B;
+
+  /* Typography Stacks (zero external CDN) */
+  --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', 'Cascadia Mono', 'Fira Code', ui-monospace, monospace;
+
+  /* Motion Tokens */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --duration-press: 140ms;
+  --duration-ui: 180ms;
+
+  color-scheme: light;
+}
+
+.dark {
+  --surface-app: #070A10;
+  --surface-panel: #0D121C;
+  --surface-subtle: #141B29;
+  --surface-canvas: #0B101B;
+
+  --border-subtle: #1D2638;
+  --border-strong: #2C3952;
+  --border-focus: #94A3B8;
+
+  --ink-primary: #F1F5F9;
+  --ink-secondary: #94A3B8;
+  --ink-muted: #64748B;
+
+  --accent-primary: #F8FAFC;
+  --accent-primary-fg: #0B1220;
+  --accent-interactive: #60A5FA;
+
+  /* Calibrated Data Visualization Palette (Dark) */
+  --flow-income: #38BDF8;
+  --flow-pool: #94A3B8;
+  --flow-needs: #F59E0B;
+  --flow-wants: #A78BFA;
+  --flow-savings: #34D399;
+  --flow-surplus: #2DD4BF;
+  --flow-deficit: #FB7185;
+  --flow-ghosted: #64748B;
+
+  color-scheme: dark;
+}
+
 @layer base {
   html {
-    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-150;
+    background-color: var(--surface-app);
+    color: var(--ink-primary);
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--accent-primary) 16%, transparent);
+    color: var(--ink-primary);
+  }
+
+  input,
+  textarea {
+    caret-color: var(--border-focus);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 2px;
   }
 
   input[type='number']::-webkit-inner-spin-button,
@@ -28,7 +120,89 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle custom scrollbars for editor panel */
+.font-data {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile Press & UI Micro-Motion (GPU-only transform/opacity) */
+.press-scale,
+.btn-feedback {
+  transition:
+    transform var(--duration-press) var(--ease-out),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .press-scale:not(:disabled):active,
+  .btn-feedback:not(:disabled):active {
+    transform: scale(0.97);
+  }
+}
+
+.popover-enter {
+  transform-origin: top right;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity 160ms var(--ease-out),
+    transform 160ms var(--ease-out);
+}
+
+@starting-style {
+  .popover-enter {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.96);
+  }
+}
+
+.toast-enter {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 220ms var(--ease-out),
+    transform 220ms var(--ease-out);
+}
+
+@starting-style {
+  .toast-enter {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+.icon-swap-enter {
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 160ms var(--ease-out),
+    transform 160ms var(--ease-out);
+}
+
+@starting-style {
+  .icon-swap-enter {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+.mode-pill-indicator {
+  transition: transform var(--duration-ui) var(--ease-out);
+}
+
+.benchmark-segment {
+  transform-origin: left center;
+  transition: transform var(--duration-ui) var(--ease-out);
+}
+
+/* Subtle custom scrollbars matched to semantic palette */
+.thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
 .thin-scrollbar::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -39,10 +213,29 @@
 }
 
 .thin-scrollbar::-webkit-scrollbar-thumb {
-  background-color: rgba(148, 163, 184, 0.35);
+  background-color: var(--border-strong);
   border-radius: 9999px;
 }
 
 .thin-scrollbar::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(148, 163, 184, 0.55);
+  background-color: var(--ink-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 120ms !important;
+  }
+
+  .mode-pill-indicator,
+  .benchmark-segment {
+    transition-duration: 0.01ms !important;
+  }
+
+  .motion-translate {
+    transform: none !important;
+  }
 }

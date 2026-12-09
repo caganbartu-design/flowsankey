@@ -13,6 +13,56 @@ export async function exportSvgToPng(
   cloned.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink');
   cloned.setAttribute('width', String(width));
   cloned.setAttribute('height', String(height));
+  cloned.style.outline = 'none';
+
+  // Clean any active hover/focus dimming, pinned strokes, and focus rings before serializing
+  cloned.querySelectorAll('[data-sankey-focus-ring]').forEach((el) => el.remove());
+
+  cloned.querySelectorAll('[data-default-stroke]').forEach((el) => {
+    const defaultStroke = el.getAttribute('data-default-stroke');
+    if (defaultStroke !== null) {
+      el.setAttribute('stroke', defaultStroke);
+    }
+    const defaultStrokeWidth = el.getAttribute('data-default-stroke-width');
+    if (defaultStrokeWidth !== null) {
+      el.setAttribute('stroke-width', defaultStrokeWidth);
+    }
+  });
+
+  cloned.querySelectorAll('[data-default-opacity]').forEach((el) => {
+    const defaultOpacity = el.getAttribute('data-default-opacity');
+    if (defaultOpacity !== null && defaultOpacity !== '') {
+      el.setAttribute('opacity', defaultOpacity);
+    }
+    if (el instanceof SVGElement || el instanceof HTMLElement) {
+      el.style.removeProperty('opacity');
+    }
+  });
+
+  cloned.querySelectorAll('[data-sankey-role="link"]').forEach((el) => {
+    const targetOpacity = el.getAttribute('data-default-opacity') || '0.72';
+    el.setAttribute('opacity', targetOpacity);
+    if (el instanceof SVGElement || el instanceof HTMLElement) {
+      el.style.removeProperty('opacity');
+    }
+  });
+
+  cloned
+    .querySelectorAll('[data-sankey-role="node"], [data-sankey-role="label"]')
+    .forEach((el) => {
+      const targetOpacity = el.getAttribute('data-default-opacity') || '1';
+      el.setAttribute('opacity', targetOpacity);
+      if (el instanceof SVGElement || el instanceof HTMLElement) {
+        el.style.removeProperty('opacity');
+      }
+    });
+
+  cloned.querySelectorAll('[tabindex], [style*="outline"]').forEach((el) => {
+    el.removeAttribute('tabindex');
+    if (el instanceof SVGElement || el instanceof HTMLElement) {
+      el.style.outline = 'none';
+    }
+  });
 
   const serializer = new XMLSerializer();
   const svgString = serializer.serializeToString(cloned);

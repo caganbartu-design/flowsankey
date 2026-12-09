@@ -36,15 +36,15 @@ export interface JobGraphResult {
 function getJobPalette(theme: ThemeMode) {
   const dark = theme === 'dark';
   return {
-    apps: dark ? '#818cf8' : '#4f46e5',
-    interview1: dark ? '#60a5fa' : '#2563eb',
-    interview2: dark ? '#38bdf8' : '#0284c7',
-    finalRound: dark ? '#2dd4bf' : '#0d9488',
-    offer: dark ? '#34d399' : '#059669',
-    accepted: dark ? '#10b981' : '#047857',
-    declined: dark ? '#fbbf24' : '#d97706',
-    rejected: dark ? '#fb7185' : '#e11d48',
-    ghosted: dark ? '#94a3b8' : '#64748b',
+    apps: dark ? '#94A3B8' : '#334155',
+    interview1: dark ? '#60A5FA' : '#1D4ED8',
+    interview2: dark ? '#38BDF8' : '#0284C7',
+    finalRound: dark ? '#2DD4BF' : '#0D9488',
+    offer: dark ? '#34D399' : '#059669',
+    accepted: dark ? '#10B981' : '#047857',
+    declined: dark ? '#F59E0B' : '#D97706',
+    rejected: dark ? '#FB7185' : '#E11D48',
+    ghosted: dark ? '#64748B' : '#64748B',
   };
 }
 
