@@ -1,4 +1,17 @@
-import { CurrencyCode } from '../types/flowsankey';
+import { CurrencyCode, LanguageCode } from '../types/flowsankey';
+
+const LOCALE_BY_LANGUAGE: Record<LanguageCode, string> = {
+  en: 'en-US',
+  de: 'de-DE',
+  tr: 'tr-TR',
+  es: 'es-ES',
+  fr: 'fr-FR',
+};
+
+export function getLocaleForLanguage(language?: LanguageCode): string {
+  if (!language) return 'en-US';
+  return LOCALE_BY_LANGUAGE[language] ?? 'en-US';
+}
 
 export function clampNonNegative(value: number): number {
   if (!Number.isFinite(value) || value < 0) return 0;
@@ -18,34 +31,56 @@ export function safePercent(part: number, total: number): number {
   return (part / total) * 100;
 }
 
-export function formatPercent(pct: number, decimals = 1): string {
+export function formatPercent(
+  pct: number,
+  decimals = 1,
+  language?: LanguageCode
+): string {
   const safe = Number.isFinite(pct) ? Math.max(0, pct) : 0;
-  const fixed = safe.toFixed(decimals);
-  return `${fixed.endsWith('.0') ? fixed.slice(0, -2) : fixed}%`;
+  const d = Math.max(0, Math.floor(decimals));
+  const factor = Math.pow(10, d);
+  const rounded = Math.round(safe * factor) / factor;
+  const locale = getLocaleForLanguage(language);
+  const formatted = rounded.toLocaleString(locale, {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: d,
+  });
+  return `${formatted}%`;
 }
 
-export function formatCurrency(amount: number, currency: CurrencyCode): string {
+export function formatCurrency(
+  amount: number,
+  currency: CurrencyCode,
+  language?: LanguageCode
+): string {
   const safe = clampNonNegative(amount);
   const hasCents = Math.abs(safe - Math.round(safe)) >= 0.01;
-  const formatted = safe.toLocaleString('en-US', {
+  const locale = getLocaleForLanguage(language);
+  const formatted = safe.toLocaleString(locale, {
     minimumFractionDigits: hasCents ? 2 : 0,
     maximumFractionDigits: hasCents ? 2 : 0,
   });
-  return `${currency}${formatted}`;
+  const useEuroSuffix =
+    currency === '€' && (language === 'de' || language === 'es' || language === 'fr');
+  return useEuroSuffix ? `${formatted} ${currency}` : `${currency}${formatted}`;
 }
 
-export function formatCount(count: number, noun?: string): string {
+export function formatCount(
+  count: number,
+  noun?: string,
+  language?: LanguageCode
+): string {
   const safe = clampInt(count);
-  const numStr = safe.toLocaleString('en-US');
+  const numStr = safe.toLocaleString(getLocaleForLanguage(language));
   if (!noun) return numStr;
   return `${numStr} ${noun}`;
 }
 
-export function truncateLabel(text: string, maxLen = 22): string {
+export function truncateLabel(text: string, maxLen = 22, fallback = ''): string {
   const trimmed = text.trim();
-  if (!trimmed) return 'Untitled';
+  if (!trimmed) return fallback;
   if (trimmed.length <= maxLen) return trimmed;
-  return `${trimmed.slice(0, maxLen - 1).trimEnd()}…`;
+  return `${trimmed.slice(0, Math.max(1, maxLen - 1)).trimEnd()}…`;
 }
 
 export function createId(prefix: string): string {

@@ -24,11 +24,11 @@ const DEFAULTS: Required<LayoutOptions> = {
   basePlotHeight: 410,
   headerHeight: 114,
   footerHeight: 44,
-  marginLeft: 188,
-  marginRight: 228,
+  marginLeft: 192,
+  marginRight: 232,
   nodeWidth: 14,
   minNodeHeight: 8,
-  minSlotHeight: 30,
+  minSlotHeight: 32,
   nodeGap: 12,
 };
 
@@ -59,6 +59,7 @@ export function computeSankeyLayout(
     (l) =>
       Number.isFinite(l.value) &&
       l.value > 0 &&
+      l.sourceId !== l.targetId &&
       nodeIds.has(l.sourceId) &&
       nodeIds.has(l.targetId)
   );
@@ -69,10 +70,10 @@ export function computeSankeyLayout(
   distinctCols.forEach((col, idx) => colIndexMap.set(col, idx));
   const columnCount = distinctCols.length;
 
-  // Give 5+ column funnels extra horizontal breathing room so intermediate labels never crowd adjacent bars
-  const effectiveWidth = options?.width ?? (columnCount >= 5 ? 1200 : cfg.width);
-  const effectiveMarginLeft = options?.marginLeft ?? (columnCount >= 5 ? 168 : cfg.marginLeft);
-  const effectiveMarginRight = options?.marginRight ?? (columnCount >= 5 ? 156 : cfg.marginRight);
+  // Give 5+ column funnels extra horizontal breathing room so intermediate pills and outer labels never crowd
+  const effectiveWidth = options?.width ?? (columnCount >= 5 ? 1240 : cfg.width);
+  const effectiveMarginLeft = options?.marginLeft ?? (columnCount >= 5 ? 176 : cfg.marginLeft);
+  const effectiveMarginRight = options?.marginRight ?? (columnCount >= 5 ? 176 : cfg.marginRight);
 
   const nodesByCol: SankeyNodeInput[][] = Array.from({ length: columnCount }, () => []);
   for (const node of activeNodes) {
@@ -83,7 +84,7 @@ export function computeSankeyLayout(
   const colTotals = nodesByCol.map((colNodes) =>
     colNodes.reduce((sum, n) => sum + n.value, 0)
   );
-  const maxColTotal = Math.max(1, ...colTotals);
+  const maxColTotal = Math.max(1e-6, ...colTotals);
   const pxPerUnit = cfg.basePlotHeight / maxColTotal;
 
   // Compute each column's required height using slot heights so labels never collide
@@ -109,7 +110,10 @@ export function computeSankeyLayout(
 
   const plotHeight = Math.max(cfg.basePlotHeight, ...columnHeights);
   const totalHeight = cfg.headerHeight + plotHeight + cfg.footerHeight;
-  const usableWidth = effectiveWidth - effectiveMarginLeft - effectiveMarginRight - cfg.nodeWidth;
+  const usableWidth = Math.max(
+    1,
+    effectiveWidth - effectiveMarginLeft - effectiveMarginRight - cfg.nodeWidth
+  );
 
   const computedNodes: ComputedNode[] = [];
   const nodeMap = new Map<string, ComputedNode>();

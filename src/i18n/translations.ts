@@ -29,11 +29,15 @@ export interface Translations {
     trustBadge: string;
     resetBudget: string;
     resetJobs: string;
+    confirmResetPrompt: string;
+    confirmResetYes: string;
+    confirmResetCancel: string;
+    resetDoneToast: string;
+    undoReset: string;
   };
   promo: {
     budgetTip: string;
     jobsTip: string;
-    slotSubtext: string;
     dismissAria: string;
   };
   chart: {
@@ -47,11 +51,24 @@ export interface Translations {
     appSingular: string;
     appPlural: string;
     defaultTitle: string;
+    dataSummaryToggle: string;
+    dataSummaryHide: string;
+    tableSource: string;
+    tableTarget: string;
+    tableValue: string;
+    tableShare: string;
+    keyboardHint: string;
   };
   budgetKpi: {
     deficitTitle: string;
     deficitBodyPrefix: string;
+    deficitBodyDetail: string;
     overBudgetBadge: string;
+    surplusBadge: string;
+    surplusReady: string;
+    targetMarker50: string;
+    targetMarker80: string;
+    spendingLabel: string;
     totalIncome: string;
     totalOutflow: string;
     savingsRate: string;
@@ -95,6 +112,7 @@ export interface Translations {
     remainingCashAuto: string;
     autoTag: string;
     deleteItem: string;
+    pressEnterToAdd: string;
   };
   jobKpi: {
     responseRate: string;
@@ -103,6 +121,13 @@ export interface Translations {
     heardBack: (responded: number, total: number) => string;
     interviewSub: (first: number, finalCount: number) => string;
     offerSub: (offers: number, interviewPct: string) => string;
+    bottleneckLabel: string;
+    stageAppsToInterview: string;
+    stageInterviewToTech: string;
+    stageTechToFinal: string;
+    stageFinalToOffer: string;
+    lostShare: (pct: string) => string;
+    noDataSummary: string;
   };
   jobEditor: {
     quickPresets: string;
@@ -132,6 +157,10 @@ export interface Translations {
     rejectedAfterFinal: string;
     pendingAfterFinal: string;
     autoSuffix: string;
+    overflowWarning: (clamped: number) => string;
+    balanceCounts: string;
+    decreaseLabel: (label: string) => string;
+    increaseLabel: (label: string) => string;
   };
   nodes: {
     totalIncome: string;
@@ -179,11 +208,15 @@ export const TRANSLATIONS: Record<LanguageCode, Translations> = {
       trustBadge: '100% Private — Data never leaves your browser.',
       resetBudget: 'Reset Budget to Default',
       resetJobs: 'Reset Job Search to Default',
+      confirmResetPrompt: 'Reset all fields to default?',
+      confirmResetYes: 'Yes, Reset',
+      confirmResetCancel: 'Cancel',
+      resetDoneToast: 'Reset to defaults.',
+      undoReset: 'Undo',
     },
     promo: {
       budgetTip: 'Sharing on r/personalfinance or X? Toggle Privacy Mode for % only.',
       jobsTip: 'Tip: Hover any stage or ribbon to highlight your conversion path.',
-      slotSubtext: 'Pro Templates & Custom Watermark slot — reserved space for future FlowSankey tips or partner perks.',
       dismissAria: 'Dismiss tip',
     },
     chart: {
@@ -197,11 +230,24 @@ export const TRANSLATIONS: Record<LanguageCode, Translations> = {
       appSingular: 'app',
       appPlural: 'apps',
       defaultTitle: 'FlowSankey Chart',
+      dataSummaryToggle: 'Data Summary',
+      dataSummaryHide: 'Hide Table',
+      tableSource: 'Source',
+      tableTarget: 'Target',
+      tableValue: 'Value',
+      tableShare: 'Share',
+      keyboardHint: 'Tab or click any node to inspect its flow path',
     },
     budgetKpi: {
       deficitTitle: 'Budget Deficit:',
       deficitBodyPrefix: 'Planned allocations exceed total income by',
+      deficitBodyDetail: 'Spending and savings allocations exceed total income by',
       overBudgetBadge: 'Over Budget',
+      surplusBadge: 'Surplus',
+      surplusReady: 'Unallocated cash auto-routed to Savings',
+      targetMarker50: '50%',
+      targetMarker80: '80%',
+      spendingLabel: 'Spending (Needs + Wants)',
       totalIncome: 'Total Income',
       totalOutflow: 'Total Outflow',
       savingsRate: 'Savings Rate',
@@ -245,6 +291,7 @@ export const TRANSLATIONS: Record<LanguageCode, Translations> = {
       remainingCashAuto: 'Remaining Cash (Auto)',
       autoTag: 'auto',
       deleteItem: 'Delete',
+      pressEnterToAdd: 'Press Enter to add another row',
     },
     jobKpi: {
       responseRate: 'Response Rate',
@@ -254,6 +301,13 @@ export const TRANSLATIONS: Record<LanguageCode, Translations> = {
       interviewSub: (first, finalCount) => `${first} first interviews (${finalCount} final)`,
       offerSub: (offers, interviewPct) =>
         `${offers} ${offers === 1 ? 'offer' : 'offers'} (${interviewPct} of interviews)`,
+      bottleneckLabel: 'Biggest drop-off',
+      stageAppsToInterview: 'Applications → First Interview',
+      stageInterviewToTech: 'First Interview → Technical',
+      stageTechToFinal: 'Technical → Final Round',
+      stageFinalToOffer: 'Final Round → Offer',
+      lostShare: (pct) => `${pct} drop-off`,
+      noDataSummary: 'Add applications to see stage conversion insights.',
     },
     jobEditor: {
       quickPresets: 'Quick Presets',
@@ -286,6 +340,10 @@ export const TRANSLATIONS: Record<LanguageCode, Translations> = {
       rejectedAfterFinal: 'Rejected After Final',
       pendingAfterFinal: 'Pending / Ghosted (Final)',
       autoSuffix: '(auto)',
+      overflowWarning: (clamped) => `Exceeds stage pool — capped at ${clamped} on chart`,
+      balanceCounts: 'Balance Counts',
+      decreaseLabel: (label) => `Decrease ${label}`,
+      increaseLabel: (label) => `Increase ${label}`,
     },
     nodes: {
       totalIncome: 'Total Income',
@@ -332,11 +390,15 @@ export const TRANSLATIONS: Record<LanguageCode, Translations> = {
       trustBadge: '100 % Privat — Daten verlassen niemals Ihren Browser.',
       resetBudget: 'Budget zurücksetzen',
       resetJobs: 'Jobsuche zurücksetzen',
+      confirmResetPrompt: 'Alle Felder zurücksetzen?',
+      confirmResetYes: 'Ja, zurücksetzen',
+      confirmResetCancel: 'Abbrechen',
+      resetDoneToast: 'Auf Standard zurückgesetzt.',
+      undoReset: 'Rückgängig',
     },
     promo: {
       budgetTip: 'Für Reddit oder X teilen? Datenschutzmodus aktivieren, um nur % zu zeigen.',
       jobsTip: 'Tipp: Bewegen Sie den Mauszeiger über eine Phase, um den Pfad hervorzuheben.',
-      slotSubtext: 'Reservierter Bereich für zukünftige FlowSankey-Vorlagen und Tipps.',
       dismissAria: 'Hinweis schließen',
     },
     chart: {
@@ -350,11 +412,24 @@ export const TRANSLATIONS: Record<LanguageCode, Translations> = {
       appSingular: 'Bewerbung',
       appPlural: 'Bewerbungen',
       defaultTitle: 'FlowSankey-Diagramm',
+      dataSummaryToggle: 'Datentabelle',
+      dataSummaryHide: 'Tabelle ausblenden',
+      tableSource: 'Quelle',
+      tableTarget: 'Ziel',
+      tableValue: 'Wert',
+      tableShare: 'Anteil',
+      keyboardHint: 'Tab oder Klick auf einen Knoten, um den Pfad hervorzuheben',
     },
     budgetKpi: {
       deficitTitle: 'Budgetdefizit:',
       deficitBodyPrefix: 'Geplante Ausgaben übersteigen das Einkommen um',
+      deficitBodyDetail: 'Ausgaben und Sparzuweisungen übersteigen das Gesamteinkommen um',
       overBudgetBadge: 'Über Budget',
+      surplusBadge: 'Überschuss',
+      surplusReady: 'Freier Restbetrag fließt automatisch in Sparen',
+      targetMarker50: '50%',
+      targetMarker80: '80%',
+      spendingLabel: 'Ausgaben (Fixkosten + Wünsche)',
       totalIncome: 'Gesamteinkommen',
       totalOutflow: 'Gesamtausgaben',
       savingsRate: 'Sparquote',
@@ -398,6 +473,7 @@ export const TRANSLATIONS: Record<LanguageCode, Translations> = {
       remainingCashAuto: 'Restbetrag (Auto)',
       autoTag: 'auto',
       deleteItem: 'Löschen',
+      pressEnterToAdd: 'Enter drücken für eine weitere Zeile',
     },
     jobKpi: {
       responseRate: 'Antwortquote',
@@ -407,6 +483,13 @@ export const TRANSLATIONS: Record<LanguageCode, Translations> = {
       interviewSub: (first, finalCount) => `${first} Erstgespräche (${finalCount} Finale)`,
       offerSub: (offers, interviewPct) =>
         `${offers} ${offers === 1 ? 'Angebot' : 'Angebote'} (${interviewPct} der Gespräche)`,
+      bottleneckLabel: 'Größter Verlust',
+      stageAppsToInterview: 'Bewerbungen → Erstgespräch',
+      stageInterviewToTech: 'Erstgespräch → Technik-Runde',
+      stageTechToFinal: 'Technik-Runde → Finale',
+      stageFinalToOffer: 'Finale → Angebot',
+      lostShare: (pct) => `${pct} Verlust`,
+      noDataSummary: 'Bewerbungen eingeben, um Phasen-Analysen zu sehen.',
     },
     jobEditor: {
       quickPresets: 'Schnellvorlagen',
@@ -439,6 +522,10 @@ export const TRANSLATIONS: Record<LanguageCode, Translations> = {
       rejectedAfterFinal: 'Absage nach Finale',
       pendingAfterFinal: 'Offen / Ghosted (Finale)',
       autoSuffix: '(auto)',
+      overflowWarning: (clamped) => `Übersteigt Phasen-Basis — im Diagramm auf ${clamped} begrenzt`,
+      balanceCounts: 'Zahlen angleichen',
+      decreaseLabel: (label) => `${label} verringern`,
+      increaseLabel: (label) => `${label} erhöhen`,
     },
     nodes: {
       totalIncome: 'Gesamteinkommen',
@@ -485,11 +572,15 @@ export const TRANSLATIONS: Record<LanguageCode, Translations> = {
       trustBadge: '%100 Gizli — Verileriniz tarayıcınızdan asla dışarı çıkmaz.',
       resetBudget: 'Bütçeyi Varsayılana Sıfırla',
       resetJobs: 'İş Aramasını Varsayılana Sıfırla',
+      confirmResetPrompt: 'Tüm alanlar varsayılana sıfırlansın mı?',
+      confirmResetYes: 'Evet, Sıfırla',
+      confirmResetCancel: 'İptal',
+      resetDoneToast: 'Varsayılana sıfırlandı.',
+      undoReset: 'Geri Al',
     },
     promo: {
       budgetTip: 'Paylaşım mı yapıyorsunuz? Yalnızca % görmek için Gizlilik Modunu açın.',
       jobsTip: 'İpucu: Dönüşüm yolunuzu vurgulamak için bir aşamanın üzerine gelin.',
-      slotSubtext: 'Pro Şablonlar ve Özel Filigran alanı — gelecekteki FlowSankey ipuçları için ayrılmıştır.',
       dismissAria: 'İpucunu kapat',
     },
     chart: {
@@ -503,11 +594,24 @@ export const TRANSLATIONS: Record<LanguageCode, Translations> = {
       appSingular: 'başvuru',
       appPlural: 'başvuru',
       defaultTitle: 'FlowSankey Grafiği',
+      dataSummaryToggle: 'Veri Özeti',
+      dataSummaryHide: 'Tabloyu Gizle',
+      tableSource: 'Kaynak',
+      tableTarget: 'Hedef',
+      tableValue: 'Değer',
+      tableShare: 'Pay',
+      keyboardHint: 'Akış yolunu incelemek için Tab tuşuna basın veya bir düğüme tıklayın',
     },
     budgetKpi: {
       deficitTitle: 'Bütçe Açığı:',
       deficitBodyPrefix: 'Planlanan dağılım toplam geliri şu kadar aşıyor:',
+      deficitBodyDetail: 'Harcama ve tasarruf tahsisleri toplam geliri şu kadar aşıyor:',
       overBudgetBadge: 'Bütçe Aşıldı',
+      surplusBadge: 'Fazla',
+      surplusReady: 'Dağıtılmamış nakit otomatik olarak Tasarruf dalına yönlendirildi',
+      targetMarker50: '50%',
+      targetMarker80: '80%',
+      spendingLabel: 'Harcama (İhtiyaç + İstek)',
       totalIncome: 'Toplam Gelir',
       totalOutflow: 'Toplam Harcama',
       savingsRate: 'Tasarruf Oranı',
@@ -551,6 +655,7 @@ export const TRANSLATIONS: Record<LanguageCode, Translations> = {
       remainingCashAuto: 'Kalan Nakit (Oto)',
       autoTag: 'oto',
       deleteItem: 'Sil',
+      pressEnterToAdd: 'Yeni satır eklemek için Enter’a basın',
     },
     jobKpi: {
       responseRate: 'Yanıt Oranı',
@@ -559,6 +664,13 @@ export const TRANSLATIONS: Record<LanguageCode, Translations> = {
       heardBack: (responded, total) => `${total} başvurudan ${responded} yanıt`,
       interviewSub: (first, finalCount) => `${first} ilk mülakat (${finalCount} final)`,
       offerSub: (offers, interviewPct) => `${offers} teklif (mülakat dönüşümü: ${interviewPct})`,
+      bottleneckLabel: 'En büyük kayıp',
+      stageAppsToInterview: 'Başvuru → İlk Görüşme',
+      stageInterviewToTech: 'İlk Görüşme → Teknik Tur',
+      stageTechToFinal: 'Teknik Tur → Final',
+      stageFinalToOffer: 'Final → Teklif',
+      lostShare: (pct) => `${pct} kayıp`,
+      noDataSummary: 'Aşama dönüşüm analizini görmek için başvuru ekleyin.',
     },
     jobEditor: {
       quickPresets: 'Hazır Şablonlar',
@@ -591,6 +703,10 @@ export const TRANSLATIONS: Record<LanguageCode, Translations> = {
       rejectedAfterFinal: 'Final Sonrası Ret',
       pendingAfterFinal: 'Bekleyen / Yanıtsız',
       autoSuffix: '(oto)',
+      overflowWarning: (clamped) => `Havuz aşıldı — grafikte ${clamped} olarak sınırlandı`,
+      balanceCounts: 'Sayıları Dengele',
+      decreaseLabel: (label) => `${label} azalt`,
+      increaseLabel: (label) => `${label} artır`,
     },
     nodes: {
       totalIncome: 'Toplam Gelir',
@@ -637,11 +753,15 @@ export const TRANSLATIONS: Record<LanguageCode, Translations> = {
       trustBadge: '100% Privado — Tus datos nunca salen de tu navegador.',
       resetBudget: 'Restablecer Presupuesto',
       resetJobs: 'Restablecer Empleo',
+      confirmResetPrompt: '¿Restablecer todos los campos?',
+      confirmResetYes: 'Sí, restablecer',
+      confirmResetCancel: 'Cancelar',
+      resetDoneToast: 'Restablecido a valores predeterminados.',
+      undoReset: 'Deshacer',
     },
     promo: {
       budgetTip: '¿Compartes en redes? Activa el Modo Privado para mostrar solo %.',
       jobsTip: 'Consejo: Pasa el cursor sobre cualquier etapa para resaltar la ruta.',
-      slotSubtext: 'Espacio reservado para plantillas Pro o futuros consejos de FlowSankey.',
       dismissAria: 'Cerrar consejo',
     },
     chart: {
@@ -655,11 +775,24 @@ export const TRANSLATIONS: Record<LanguageCode, Translations> = {
       appSingular: 'postulación',
       appPlural: 'postulaciones',
       defaultTitle: 'Gráfico FlowSankey',
+      dataSummaryToggle: 'Resumen de Datos',
+      dataSummaryHide: 'Ocultar Tabla',
+      tableSource: 'Origen',
+      tableTarget: 'Destino',
+      tableValue: 'Valor',
+      tableShare: 'Porcentaje',
+      keyboardHint: 'Usa Tab o haz clic en un nodo para inspeccionar su ruta',
     },
     budgetKpi: {
       deficitTitle: 'Déficit de Presupuesto:',
       deficitBodyPrefix: 'Las asignaciones superan el ingreso total por',
+      deficitBodyDetail: 'Los gastos y asignaciones de ahorro superan el ingreso total por',
       overBudgetBadge: 'Excedido',
+      surplusBadge: 'Superávit',
+      surplusReady: 'El efectivo sin asignar se dirige automáticamente a Ahorro',
+      targetMarker50: '50%',
+      targetMarker80: '80%',
+      spendingLabel: 'Gastos (Necesidades + Deseos)',
       totalIncome: 'Ingreso Total',
       totalOutflow: 'Gasto Total',
       savingsRate: 'Tasa de Ahorro',
@@ -703,6 +836,7 @@ export const TRANSLATIONS: Record<LanguageCode, Translations> = {
       remainingCashAuto: 'Efectivo Restante (Auto)',
       autoTag: 'auto',
       deleteItem: 'Eliminar',
+      pressEnterToAdd: 'Pulsa Enter para añadir otra fila',
     },
     jobKpi: {
       responseRate: 'Tasa de Respuesta',
@@ -712,6 +846,13 @@ export const TRANSLATIONS: Record<LanguageCode, Translations> = {
       interviewSub: (first, finalCount) => `${first} iniciales (${finalCount} finales)`,
       offerSub: (offers, interviewPct) =>
         `${offers} ${offers === 1 ? 'oferta' : 'ofertas'} (${interviewPct} de entrevistas)`,
+      bottleneckLabel: 'Mayor caída',
+      stageAppsToInterview: 'Postulaciones → 1ª Entrevista',
+      stageInterviewToTech: '1ª Entrevista → Técnica',
+      stageTechToFinal: 'Técnica → Ronda Final',
+      stageFinalToOffer: 'Ronda Final → Oferta',
+      lostShare: (pct) => `${pct} de caída`,
+      noDataSummary: 'Ingresa postulaciones para ver el análisis de conversión.',
     },
     jobEditor: {
       quickPresets: 'Plantillas Rápidas',
@@ -744,6 +885,10 @@ export const TRANSLATIONS: Record<LanguageCode, Translations> = {
       rejectedAfterFinal: 'Rechazo en Final',
       pendingAfterFinal: 'Pendiente / Sin Respuesta',
       autoSuffix: '(auto)',
+      overflowWarning: (clamped) => `Excede el grupo anterior — limitado a ${clamped} en el gráfico`,
+      balanceCounts: 'Equilibrar cifras',
+      decreaseLabel: (label) => `Disminuir ${label}`,
+      increaseLabel: (label) => `Aumentar ${label}`,
     },
     nodes: {
       totalIncome: 'Ingreso Total',
@@ -790,11 +935,15 @@ export const TRANSLATIONS: Record<LanguageCode, Translations> = {
       trustBadge: '100% Privé — Vos données ne quittent jamais votre navigateur.',
       resetBudget: 'Réinitialiser le Budget',
       resetJobs: 'Réinitialiser les Candidatures',
+      confirmResetPrompt: 'Réinitialiser tous les champs ?',
+      confirmResetYes: 'Oui, réinitialiser',
+      confirmResetCancel: 'Annuler',
+      resetDoneToast: 'Réinitialisé aux valeurs par défaut.',
+      undoReset: 'Annuler',
     },
     promo: {
       budgetTip: 'Partage public ? Activez le Mode Privé pour afficher uniquement les %.',
       jobsTip: 'Astuce : Survolez une étape ou un flux pour suivre votre conversion.',
-      slotSubtext: 'Emplacement réservé aux futurs modèles Pro et conseils FlowSankey.',
       dismissAria: 'Fermer l’astuce',
     },
     chart: {
@@ -808,11 +957,24 @@ export const TRANSLATIONS: Record<LanguageCode, Translations> = {
       appSingular: 'candidature',
       appPlural: 'candidatures',
       defaultTitle: 'Graphique FlowSankey',
+      dataSummaryToggle: 'Tableau des Données',
+      dataSummaryHide: 'Masquer le Tableau',
+      tableSource: 'Source',
+      tableTarget: 'Cible',
+      tableValue: 'Valeur',
+      tableShare: 'Part',
+      keyboardHint: 'Appuyez sur Tab ou cliquez sur un nœud pour inspecter son flux',
     },
     budgetKpi: {
       deficitTitle: 'Déficit Budgétaire :',
       deficitBodyPrefix: 'Les allocations dépassent le revenu total de',
+      deficitBodyDetail: 'Les dépenses et l’épargne allouée dépassent le revenu total de',
       overBudgetBadge: 'Hors Budget',
+      surplusBadge: 'Excédent',
+      surplusReady: 'Le solde non alloué est automatiquement routé vers l’Épargne',
+      targetMarker50: '50%',
+      targetMarker80: '80%',
+      spendingLabel: 'Dépenses (Besoins + Envies)',
       totalIncome: 'Revenu Total',
       totalOutflow: 'Dépenses Totales',
       savingsRate: 'Taux d’Épargne',
@@ -856,6 +1018,7 @@ export const TRANSLATIONS: Record<LanguageCode, Translations> = {
       remainingCashAuto: 'Reste Disponible (Auto)',
       autoTag: 'auto',
       deleteItem: 'Supprimer',
+      pressEnterToAdd: 'Appuyez sur Entrée pour ajouter une ligne',
     },
     jobKpi: {
       responseRate: 'Taux de Réponse',
@@ -865,6 +1028,13 @@ export const TRANSLATIONS: Record<LanguageCode, Translations> = {
       interviewSub: (first, finalCount) => `${first} premiers (${finalCount} finaux)`,
       offerSub: (offers, interviewPct) =>
         `${offers} ${offers === 1 ? 'offre' : 'offres'} (${interviewPct} des entretiens)`,
+      bottleneckLabel: 'Plus forte perte',
+      stageAppsToInterview: 'Candidatures → 1er Entretien',
+      stageInterviewToTech: '1er Entretien → Technique',
+      stageTechToFinal: 'Technique → Final',
+      stageFinalToOffer: 'Final → Offre',
+      lostShare: (pct) => `${pct} de perte`,
+      noDataSummary: 'Ajoutez des candidatures pour voir l’analyse par étape.',
     },
     jobEditor: {
       quickPresets: 'Modèles Rapides',
@@ -897,6 +1067,10 @@ export const TRANSLATIONS: Record<LanguageCode, Translations> = {
       rejectedAfterFinal: 'Refus en Final',
       pendingAfterFinal: 'En Attente / Ghosted',
       autoSuffix: '(auto)',
+      overflowWarning: (clamped) => `Dépasse l’étape précédente — plafonné à ${clamped} sur le graphique`,
+      balanceCounts: 'Équilibrer les chiffres',
+      decreaseLabel: (label) => `Diminuer ${label}`,
+      increaseLabel: (label) => `Augmenter ${label}`,
     },
     nodes: {
       totalIncome: 'Revenu Total',

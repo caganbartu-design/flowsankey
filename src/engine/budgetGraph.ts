@@ -18,13 +18,13 @@ export interface BudgetGraphResult {
 function getBudgetPalette(theme: ThemeMode) {
   const dark = theme === 'dark';
   return {
-    income: dark ? '#38bdf8' : '#0284c7',
-    pool: dark ? '#818cf8' : '#4f46e5',
-    needs: dark ? '#fb923c' : '#ea580c',
-    wants: dark ? '#c084fc' : '#9333ea',
-    savings: dark ? '#34d399' : '#059669',
-    surplus: dark ? '#2dd4bf' : '#0d9488',
-    deficit: dark ? '#fb7185' : '#e11d48',
+    income: dark ? '#38BDF8' : '#0284C7',
+    pool: dark ? '#94A3B8' : '#334155',
+    needs: dark ? '#F59E0B' : '#D97706',
+    wants: dark ? '#A78BFA' : '#7C3AED',
+    savings: dark ? '#34D399' : '#059669',
+    surplus: dark ? '#2DD4BF' : '#0D9488',
+    deficit: dark ? '#FB7185' : '#E11D48',
   };
 }
 
@@ -51,7 +51,13 @@ export function computeBudgetMetrics(state: BudgetState): BudgetMetrics {
   const surplusAmount = unallocatedRemaining;
   const deficitAmount = Math.max(0, totalAllocated - totalIncome);
 
-  const denominator = totalIncome > 0 ? totalIncome : totalAllocated;
+  // Never report a misleading green savings rate when spending exceeds income or budget is in deficit
+  const effectiveSavings = Math.min(savingsTotal, remainingAfterExpenses);
+  const savingsRatePct = totalIncome > 0 ? safePercent(effectiveSavings, totalIncome) : 0;
+
+  // Normalize category shares against poolTotal (which equals needsTotal + wantsTotal + savingsTotal)
+  // so needsPct + wantsPct + savingsPct always sums to 100% and matches the 50/30/20 bar proportions
+  const poolTotal = Math.max(totalIncome, totalAllocated);
 
   return {
     totalIncome,
@@ -65,10 +71,10 @@ export function computeBudgetMetrics(state: BudgetState): BudgetMetrics {
     totalOutflow,
     surplusAmount,
     deficitAmount,
-    savingsRatePct: safePercent(savingsTotal, totalIncome),
-    needsPct: safePercent(needsTotal, denominator),
-    wantsPct: safePercent(wantsTotal, denominator),
-    savingsPct: safePercent(savingsTotal, denominator),
+    savingsRatePct,
+    needsPct: safePercent(needsTotal, poolTotal),
+    wantsPct: safePercent(wantsTotal, poolTotal),
+    savingsPct: safePercent(savingsTotal, poolTotal),
   };
 }
 
@@ -84,8 +90,13 @@ export function buildBudgetGraph(
   const links: SankeyLinkInput[] = [];
 
   const validIncomes = state.incomes
-    .map((inc) => ({ ...inc, amount: clampNonNegative(inc.amount) }))
-    .filter((inc) => inc.amount > 0);
+    .map((inc, originalIndex) => ({
+      ...inc,
+      amount: clampNonNegative(inc.amount),
+      originalIndex,
+    }))
+    .filter((inc) => inc.amount > 0)
+    .sort((a, b) => (b.amount !== a.amount ? b.amount - a.amount : a.originalIndex - b.originalIndex));
 
   const poolTotal = Math.max(metrics.totalIncome, metrics.totalAllocated);
   if (poolTotal <= 0) {
@@ -155,9 +166,13 @@ export function buildBudgetGraph(
   const categories: BudgetCategory[] = ['needs', 'wants', 'savings'];
   for (const cat of categories) {
     const catItems = state.items
-      .filter((item) => item.category === cat)
-      .map((item) => ({ ...item, amount: clampNonNegative(item.amount) }))
-      .filter((item) => item.amount > 0);
+      .map((item, originalIndex) => ({
+        ...item,
+        amount: clampNonNegative(item.amount),
+        originalIndex,
+      }))
+      .filter((item) => item.category === cat && item.amount > 0)
+      .sort((a, b) => (b.amount !== a.amount ? b.amount - a.amount : a.originalIndex - b.originalIndex));
 
     const manualCatTotal = catItems.reduce((s, item) => s + item.amount, 0);
     const autoRemainder = cat === 'savings' ? metrics.unallocatedRemaining : 0;

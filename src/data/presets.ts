@@ -101,8 +101,8 @@ export const REGIONAL_BUDGET_PRESETS: Record<LanguageCode, BudgetPreset[]> = {
   de: [
     {
       id: 'de-min',
-      label: 'Mindestlohn (~€1,650)',
-      badge: '€1,650',
+      label: 'Mindestlohn (~1.650 €)',
+      badge: '1.650 €',
       state: {
         title: 'Mindestlohn Monatsbudget — 2026',
         titleKey: 'title.deMin',
@@ -125,8 +125,8 @@ export const REGIONAL_BUDGET_PRESETS: Record<LanguageCode, BudgetPreset[]> = {
     },
     {
       id: 'de-avg',
-      label: 'Durchschnitt (€2,850)',
-      badge: '€2,850',
+      label: 'Durchschnitt (2.850 €)',
+      badge: '2.850 €',
       state: {
         title: 'Durchschnittliches Monatsbudget — 2026',
         titleKey: 'title.deAvg',
@@ -148,8 +148,8 @@ export const REGIONAL_BUDGET_PRESETS: Record<LanguageCode, BudgetPreset[]> = {
     },
     {
       id: 'de-tech',
-      label: 'Tech / Senior (€4,800)',
-      badge: '€4,800',
+      label: 'Tech / Senior (4.800 €)',
+      badge: '4.800 €',
       state: {
         title: 'Tech / Senior Budget (DE) — 2026',
         titleKey: 'title.deTech',
@@ -178,8 +178,8 @@ export const REGIONAL_BUDGET_PRESETS: Record<LanguageCode, BudgetPreset[]> = {
   tr: [
     {
       id: 'tr-min',
-      label: 'Asgari Ücret (₺28,000)',
-      badge: '₺28,000',
+      label: 'Asgari Ücret (₺28.000)',
+      badge: '₺28.000',
       state: {
         title: 'Asgari Ücret Aylık Bütçe — 2026',
         titleKey: 'title.trMin',
@@ -201,8 +201,8 @@ export const REGIONAL_BUDGET_PRESETS: Record<LanguageCode, BudgetPreset[]> = {
     },
     {
       id: 'tr-grad',
-      label: 'Yeni Mezun (₺48,000)',
-      badge: '₺48,000',
+      label: 'Yeni Mezun (₺48.000)',
+      badge: '₺48.000',
       state: {
         title: 'Yeni Mezun Aylık Bütçe — 2026',
         titleKey: 'title.trGrad',
@@ -227,8 +227,8 @@ export const REGIONAL_BUDGET_PRESETS: Record<LanguageCode, BudgetPreset[]> = {
     },
     {
       id: 'tr-senior',
-      label: 'Kıdemli (₺115,000)',
-      badge: '₺115,000',
+      label: 'Kıdemli (₺115.000)',
+      badge: '₺115.000',
       state: {
         title: 'Kıdemli Uzman Bütçesi — 2026',
         titleKey: 'title.trSenior',
@@ -256,8 +256,8 @@ export const REGIONAL_BUDGET_PRESETS: Record<LanguageCode, BudgetPreset[]> = {
   es: [
     {
       id: 'es-smi',
-      label: 'SMI (€1,260)',
-      badge: '€1,260',
+      label: 'SMI (1.260 €)',
+      badge: '1.260 €',
       state: {
         title: 'Presupuesto SMI (España) — 2026',
         titleKey: 'title.esSmi',
@@ -277,8 +277,8 @@ export const REGIONAL_BUDGET_PRESETS: Record<LanguageCode, BudgetPreset[]> = {
     },
     {
       id: 'es-avg',
-      label: 'Salario Medio (€2,150)',
-      badge: '€2,150',
+      label: 'Salario Medio (2.150 €)',
+      badge: '2.150 €',
       state: {
         title: 'Presupuesto Salario Medio — 2026',
         titleKey: 'title.esAvg',
@@ -300,8 +300,8 @@ export const REGIONAL_BUDGET_PRESETS: Record<LanguageCode, BudgetPreset[]> = {
     },
     {
       id: 'es-tech',
-      label: 'Tech / Senior (€3,800)',
-      badge: '€3,800',
+      label: 'Tech / Senior (3.800 €)',
+      badge: '3.800 €',
       state: {
         title: 'Presupuesto Tech / Senior — 2026',
         titleKey: 'title.esTech',
@@ -329,8 +329,8 @@ export const REGIONAL_BUDGET_PRESETS: Record<LanguageCode, BudgetPreset[]> = {
   fr: [
     {
       id: 'fr-smic',
-      label: 'SMIC (~€1,430)',
-      badge: '€1,430',
+      label: 'SMIC (~1 430 €)',
+      badge: '1 430 €',
       state: {
         title: 'Budget Mensuel SMIC — 2026',
         titleKey: 'title.frSmic',
@@ -350,8 +350,8 @@ export const REGIONAL_BUDGET_PRESETS: Record<LanguageCode, BudgetPreset[]> = {
     },
     {
       id: 'fr-avg',
-      label: 'Salaire Moyen (€2,650)',
-      badge: '€2,650',
+      label: 'Salaire Moyen (2 650 €)',
+      badge: '2 650 €',
       state: {
         title: 'Budget Salaire Moyen — 2026',
         titleKey: 'title.frAvg',
@@ -373,8 +373,8 @@ export const REGIONAL_BUDGET_PRESETS: Record<LanguageCode, BudgetPreset[]> = {
     },
     {
       id: 'fr-tech',
-      label: 'Tech / Senior (€4,400)',
-      badge: '€4,400',
+      label: 'Tech / Senior (4 400 €)',
+      badge: '4 400 €',
       state: {
         title: 'Budget Tech / Senior — 2026',
         titleKey: 'title.frTech',

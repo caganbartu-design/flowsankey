@@ -14,25 +14,18 @@ export const PromoTipCard: React.FC<PromoTipCardProps> = ({ mode, dismissed, onD
   if (dismissed) return null;
 
   return (
-    <aside className="flex items-start justify-between gap-3 rounded-xl border border-slate-200/80 bg-white/80 px-4 py-3 text-xs text-slate-600 shadow-2xs dark:border-slate-800 dark:bg-slate-900/50 dark:text-slate-300">
-      <div className="flex items-start gap-2.5">
-        <div className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-indigo-50 text-indigo-600 dark:bg-indigo-950/70 dark:text-indigo-400">
-          <Lightbulb className="h-3.5 w-3.5" />
-        </div>
-        <div>
-          <p className="font-medium text-slate-800 dark:text-slate-100">
-            {mode === 'budget' ? t.promo.budgetTip : t.promo.jobsTip}
-          </p>
-          <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
-            {t.promo.slotSubtext}
-          </p>
-        </div>
+    <aside className="flex items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-subtle)] px-3.5 py-2 text-xs text-[var(--ink-secondary)]">
+      <div className="flex min-w-0 items-center gap-2">
+        <Lightbulb className="h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)]" />
+        <p className="truncate font-medium text-[var(--ink-secondary)]">
+          {mode === 'budget' ? t.promo.budgetTip : t.promo.jobsTip}
+        </p>
       </div>
       <button
         type="button"
         onClick={onDismiss}
         aria-label={t.promo.dismissAria}
-        className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+        className="press-scale inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-[var(--ink-muted)] hover:bg-[var(--border-subtle)] hover:text-[var(--ink-primary)] sm:h-8 sm:w-8"
       >
         <X className="h-3.5 w-3.5" />
       </button>
